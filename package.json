@@ -9,7 +9,7 @@
 		"lint": "eslint .",
 		"build": "sass scss/main.scss:css/style.css",
 		"watch": "sass --watch scss/main.scss:css/style.css",
-		"serve": "browser-sync start --server --files \"css/*.css, *.html\"",
+		"serve": "browser-sync start --server --no-notify --files \"css/*.css, *.html\"",
 		"dev": "concurrently \"npm:watch\" \"npm:serve\""
 	},
 	"private": true,

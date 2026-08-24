@@ -10,17 +10,18 @@
 			href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
 			rel="stylesheet">
 		<title>Analytics</title>
+		<script src="./index.js" defer></script>
 	</head>
 	<body class="container">
 		<!--main-->
 		<section class="intro-analytics">
 			<!--header-->
-			<header class="header wrap">
+			<header class="header wrap mobile-menu--open">
 				<a href="#" class="header__logo">
 					<img src="./assets/icons/Subtract.png" width="40" height="40" alt="">
 					<img src="./assets/img/ANALYTICS.png" width="118" height="17" alt="">
 				</a>
-				<nav class="header__menu hidden">
+				<nav class="header__menu ">
 					<ul class="header__menu-list">
 						<li class="header__menu-li"><a href="#">Products</a></li>
 						<li class="header__menu-li"><a href="#">Pricing</a></li>
@@ -39,17 +40,11 @@
 						Sign Up
 					</button>
 				</div>
-				<button class="header__burger-menu button button--transparent button--mobile"
-				        aria-label="Toggle navigation">
-					<img src="assets/icons/menu-icon.svg" alt="">
+				<button
+					class="header__burger-menu button--mobile hidden--desktop"
+					aria-label="Toggle navigation">
+					<span class="header__burger-line"></span>
 				</button>
-				<!--<ul class="header__menu-list">
-					<li class="header__menu-li"><a href="#">Products</a></li>
-					<li class="header__menu-li"><a href="#">Pricing</a></li>
-					<li class="header__menu-li"><a href="#">FAQ</a></li>
-					<li class="header__menu-li"><a href="#">Blog</a></li>
-					<li class="header__menu-li"><a href="#">Analytics</a></li>
-				</ul>-->
 
 			</header>
 			<!--dashboard-->
@@ -85,30 +80,39 @@
 						<img src="./assets/icons/monitoring.svg" width="61" height="60"
 						     alt="monitoring"
 						     class="main-features__icon">
-						<h3 class="main-features__h3">Monitoring 24/7</h3>
-						<p class="main-features__paragraph">
-							Lorem ipsum dolor sit amet, consectetur adipis
-							cing elit. Elementum nisi aliquet volutpat.
-						</p>
+						<div class="main-features__content">
+							<h3 class="main-features__h3">Monitoring 24/7</h3>
+							<p class="main-features__paragraph">
+								Lorem ipsum dolor sit amet, consectetur adipis
+								cing elit. Elementum nisi aliquet volutpat.
+							</p>
+						</div>
+
 					</div>
 					<div class="main-features__li">
 						<img src="./assets/icons/widgets.svg" width="61" height="60" alt="widgets"
 						     class="main-features__icon">
-						<h3 class="main-features__h3">Widget System</h3>
-						<p class="main-features__paragraph">
-							Sapien in etiam vitae nibh nunc mattis imperdiet
-							sed nullam. Vitae et, tortor pulvinar risus pulvinar.
-						</p>
+						<div class="main-features__content">
+							<h3 class="main-features__h3">Widget System</h3>
+							<p class="main-features__paragraph">
+								Sapien in etiam vitae nibh nunc mattis imperdiet
+								sed nullam. Vitae et, tortor pulvinar risus pulvinar.
+							</p>
+						</div>
+
 					</div>
 					<div class="main-features__li">
 						<img src="./assets/icons/performance.svg" width="61" height="60"
 						     alt="performance"
 						     class="main-features__icon">
-						<h3 class="main-features__h3">Best Perfomance</h3>
-						<p class="main-features__paragraph">
-							Lorem ipsum dolor sit amet, consectetur adipis
-							cing elit. Elementum nisi aliquet volutpat.
-						</p>
+						<div class="main-features__content">
+							<h3 class="main-features__h3">Best Perfomance</h3>
+							<p class="main-features__paragraph">
+								Lorem ipsum dolor sit amet, consectetur adipis
+								cing elit. Elementum nisi aliquet volutpat.
+							</p>
+						</div>
+
 					</div>
 				</div>
 			</div>
@@ -128,7 +132,7 @@
 				<img src="assets/img/screen-01.png" width="601" height="410" alt=""
 				     class="roadmap__img">
 			</div>
-			<div class="roadmap wrap">
+			<div class="roadmap wrap roadmap--reversed">
 				<img src="assets/img/screen-02.png" width="601" height="410" alt=""
 				     class="roadmap__img">
 				<div class="roadmap__text">
@@ -162,7 +166,7 @@
 		<!--footer-->
 		<section class="foot">
 			<!--pricing-->
-			<!--<div class="pricing wrap">
+			<div class="pricing wrap">
 				<div class="pricing__text">
 					<h3 class="pricing__h3">Pricing Plans</h3>
 					<p class="pricing__paragraph">
@@ -181,7 +185,7 @@
 							<h2 class="pricing__card-h2">$29</h2>
 							<p class="pricing__card-paragraph">per month</p>
 						</div>
-						<button class="pricing__btn button button&#45;&#45;transparent">Order</button>
+						<button class="pricing__btn button button--transparent">Order</button>
 					</div>
 					<div class="pricing__card">
 						<div class="pricing__card-text">
@@ -192,7 +196,7 @@
 							<h2 class="pricing__card-h2">$99</h2>
 							<p class="pricing__card-paragraph">per month</p>
 						</div>
-						<button class="pricing__btn button button&#45;&#45;transparent">Order</button>
+						<button class="pricing__btn button button--transparent">Order</button>
 					</div>
 					<div class="pricing__card">
 						<div class="pricing__card-text">
@@ -203,16 +207,16 @@
 							<h2 class="pricing__card-h2">$299</h2>
 							<p class="pricing__card-paragraph">per month</p>
 						</div>
-						<button class="pricing__btn button button&#45;&#45;transparent">Order</button>
+						<button class="pricing__btn button button--transparent">Order</button>
 					</div>
 				</div>
-			</div>-->
+			</div>
 			<div class="footer wrap">
 				<a class="footer__logo" href="#">
 					<img src="./assets/icons/logo-gray.svg" width="30" height="30" alt="">
 					<img src="./assets/img/ANALYTICS-grey.png" width="89" height="13" alt="">
 				</a>
-				<div class="footer__nav">
+				<div class="footer__nav hidden">
 					<a class="footer__nav-link" href="#">Product</a>
 					<a class="footer__nav-link" href="#">Pricing Plans</a>
 					<a class="footer__nav-link" href="#">FAQ</a>

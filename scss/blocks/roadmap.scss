@@ -4,17 +4,34 @@
 	align-items: center;
 	margin-bottom: 120px;
 
+	@include mobile  {
+		flex-direction: column;
+		margin-bottom: 60px;
+		gap: 30px;
+	}
+	&--reversed {
+		@include mobile {
+			flex-direction: column-reverse;
+		}
+	}
+
 	&__text {
 		display: flex;
 		flex-direction: column;
 		gap: 30px;
 		max-width: 480px;
+		@include mobile {
+			gap: 20px;
+		}
 	}
 
 	&__h2 {
 		font-weight: bold;
 		font-size: 40px;
-		color: $background-dark-blue
+		color: $background-dark-blue;
+		@include mobile {
+			font-size: 30px;
+		}
 	}
 
 	&__paragraph {

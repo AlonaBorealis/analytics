@@ -2,8 +2,6 @@
 	overflow-x: hidden;
 	position: relative;
 
-
-
 	&::after {
 		background-color: $background-dark-blue;
 		background-image: url("../assets/icons/logo-light-gray-2.svg");
@@ -33,16 +31,24 @@
 		z-index: -1;
 		clip-path: polygon(0 0, 100% 0, 100% 75%, 0 100%);
 	}
+	@include mobile {
+		 &::before, &::after {
+			clip-path:  polygon(0 0, 100% 0, 100% 90%, 0 100%);
+		}
+	}
 }
 
 .header {
 	margin-top: 50px;
 	display: flex;
 	align-items: center;
+	position: relative;
+
 	@include mobile {
 		box-shadow: 0 4px 4px 0 #12214d;
 		height: 70px;
 		margin: 0;
+		z-index: 2;
 	}
 
 
@@ -54,6 +60,7 @@
 		text-decoration: none;
 		z-index: 1;
 		position: relative;
+		padding: 20px 0;
 
 		@include mobile {
 			width: 89px ;
@@ -76,14 +83,40 @@
 		}
 	}
 	&__burger-menu {
-		padding: 0;
-		margin-left: 13px;
+		padding: 20px;
+		border: none;
+		outline: none;
+		background: none;
 	}
 }
 
 .header__menu {
 	flex-grow: 1;
 	z-index: 1;
+
+	.mobile-menu--open & {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	@include mobile {
+		position: absolute;
+		top: 100%;
+		right: 0;
+		background: rgb(0 0 0 / 0.9);
+		width: 100%;
+		margin: 0;
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 0.3s ease, visibility 0.3s ease;
+
+
+		.header__menu-list {
+			flex-direction: column;
+			padding: 40px 30px;
+		}
+
+	}
 
 	&-list {
 		display: flex;
@@ -103,4 +136,40 @@
 .header__btns {
 	display: flex;
 	align-items: center;
+
+}
+
+.header__burger-line {
+	position: relative;
+
+	.mobile-menu--open & {
+		background-color: transparent;
+	}
+
+	.mobile-menu--open &::before {
+		transform: translateY(8px) rotate(45deg);
+	}
+
+	.mobile-menu--open &::after {
+		transform: translateY(-8px) rotate(-45deg);
+	}
+
+	&, &::before, &::after {
+		transition: background-color .1s ease, transform .3s ease;
+		display: block;
+		width: 24px;
+		height: 3px;
+		background-color: $grey;
+	}
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: -8px;
+	}
+	&::after {
+		content: "";
+		position: absolute;
+		top: 8px;
+	}
 }
