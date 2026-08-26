@@ -2,10 +2,17 @@
 
 body {
 	font-family: "Roboto", sans-serif;
-	background-color: $light-grey;}
+	background-color: $light-grey;
+}
 
 a {
-	color: $light-grey
+	text-decoration: none;
+	color: $grey;
+	transition: color 0.3s ease;
+
+	&:hover {
+		color: white;
+	}
 }
 
 .container {
@@ -30,29 +37,28 @@ a {
 	border: 1px solid transparent;
 	outline: none;
 	cursor: pointer;
-	transition: background-color .3s, border-color .3s;
+	transition:
+		background-color 0.3s,
+		border-color 0.3s;
 
 	&:hover {
-		background-color: #0088F0;
+		background-color: #0088f0;
 	}
 
 	&:active {
 		background-color: #005ca2;
 	}
-
-
-
-
 }
 
 .button--transparent {
-
 	background-color: transparent;
-	border: 1px solid #2A407C;
+	border: 1px solid #2a407c;
+
 	&:hover {
 		background-color: transparent;
-		border: 1px solid #465B95;
+		border: 1px solid #465b95;
 	}
+
 	&:active {
 		border: 1px solid #a5bfff;
 	}
@@ -62,10 +68,12 @@ a {
 	background-color: transparent;
 	border: 1px solid transparent;
 	outline: none;
+
 	&:hover {
 		background-color: transparent;
-		border: 1px solid #465B95;
+		border: 1px solid #465b95;
 	}
+
 	&:active {
 		border: 1px solid #a5bfff;
 	}
@@ -79,4 +87,3 @@ a {
 		font-size: 16px;
 	}
 }
-

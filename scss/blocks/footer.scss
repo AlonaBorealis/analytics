@@ -30,14 +30,14 @@
 			background-image: none;
 		}
 	}
+
 	@include mobile {
-		&::before, &::after {
-			height: 850px;
+		&::before,
+		&::after {
+			height: 800px;
 			clip-path: polygon(0 7%, 100% 0, 100% 100%, 0 100%);
 		}
 	}
-
-
 }
 
 /*цены*/
@@ -46,6 +46,10 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+
+	@include mobile {
+		align-items: stretch;
+	}
 	/*основной текст*/
 	&__text {
 		margin-top: 272px;
@@ -83,17 +87,28 @@
 		display: flex;
 		justify-content: space-between;
 		gap: 80px;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scroll-behavior: smooth;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
 		@include mobile {
 			gap: 20px;
-			margin-bottom: 44px;
+			margin: 0;
+			padding: 0 50px;
 		}
 	}
 
 	/*стиль каточки*/
 	&__card {
 		box-sizing: border-box;
-		background-color: #0F1F4B;
-		max-width: 340px;
+		background-color: #0f1f4b;
+		width: 340px;
 		height: 440px;
 		border-radius: 30px;
 		display: flex;
@@ -101,33 +116,38 @@
 		align-items: center;
 		padding: 50px 60px;
 		text-align: center;
-		transition: background-color 0.3s, color 0.3s;
+		box-shadow: 0 18px 50px -15px rgba(25, 42, 89, 0.2);
+		margin-bottom: 100px;
+		transition:
+			background-color 0.3s,
+			color 0.3s,
+			box-shadow 0.3s;
+		scroll-snap-align: center;
+
+		@include mobile {
+			margin-bottom: 44px;
+			width: 280px;
+			height: 358px;
+			flex-shrink: 0;
+			gap: 0;
+			padding: 35px;
+			@include active-price-card;
+		}
 
 		&:hover {
 			cursor: pointer;
-			background-color: white;
-			color: $background-dark-blue;
-
-			.pricing__card-text {
-				border-bottom-color: #D3D9E9;
-			}
-
-			.pricing__btn {
-				background-color: $pink;
-				border-color: transparent;
-
-				&:active {
-					background-color: #005ca2;
-				}
-			}
+			@include active-price-card;
 		}
 	}
 
 	/*текст плана подписки*/
 	&__card-text {
-		max-width: 220px;
-		border-bottom: 1px solid #2A407C;
+		width: 220px;
+		border-bottom: 1px solid #2a407c;
 		padding-bottom: 37px;
+		@include mobile {
+			padding-bottom: 30px;
+		}
 	}
 
 	&__card-h3 {
@@ -140,11 +160,18 @@
 		color: $grey;
 		font-size: 18px;
 		line-height: 150%;
+		@include mobile {
+			font-size: 13px;
+			margin-top: 7px;
+		}
 	}
 
 	/*текст стоимости*/
 	&__card-price {
 		padding: 30px 0;
+		@include mobile {
+			padding: 25px 0;
+		}
 	}
 
 	&__card-h2 {
@@ -158,25 +185,17 @@
 	}
 }
 
-/*активная карточка при наведении мыши меняет стили*/
-/*.active-card {
-	background-color: white;
-	color: $background-dark-blue;
-	border-top: 1px solid #D3D9E9;
-}*/
-
 /*футер в самом низу страницы*/
 .footer {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-top: 100px;
-	border-top: 1px solid #2A407C;
-	padding-top: 70px;
-
-	@include mobile {
-		padding-top: 45px;
-		margin-top: 0;
+	&__wrapper {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		border-top: 1px solid #2a407c;
+		padding-top: 70px;
+		@include mobile {
+			padding-top: 45px;
+		}
 	}
 
 	/*логотип*/
@@ -202,7 +221,16 @@
 	&__socials {
 		display: flex;
 		align-items: center;
-		gap: 40px;
+		gap: 20px;
+		@include mobile {
+			gap: 10px;
+		}
+	}
+
+	&__socials-img {
+		padding: 20px;
+		@include mobile {
+			padding: 10px;
+		}
 	}
 }
-

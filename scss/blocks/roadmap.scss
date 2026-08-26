@@ -4,11 +4,12 @@
 	align-items: center;
 	margin-bottom: 120px;
 
-	@include mobile  {
+	@include mobile {
 		flex-direction: column;
 		margin-bottom: 60px;
 		gap: 30px;
 	}
+
 	&--reversed {
 		@include mobile {
 			flex-direction: column-reverse;

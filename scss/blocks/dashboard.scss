@@ -9,6 +9,7 @@
 		flex-direction: column-reverse;
 		gap: 0;
 		margin: 0;
+		padding-bottom: 200px;
 	}
 
 	/*текстовая часть слева в блоке с графиками*/
@@ -53,7 +54,6 @@
 			height: 230px;
 			margin: 25px auto;
 		}
-
 	}
 
 	&__pictures {

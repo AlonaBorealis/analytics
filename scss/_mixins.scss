@@ -22,3 +22,22 @@
 		@content;
 	}
 }
+
+@mixin active-price-card {
+	box-shadow: 0 18px 50px -15px #060f28;
+	background-color: white;
+	color: $background-dark-blue;
+
+	.pricing__card-text {
+		border-bottom-color: #d3d9e9;
+	}
+
+	.pricing__btn {
+		background-color: $pink;
+		border-color: transparent;
+
+		&:active {
+			background-color: #005ca2;
+		}
+	}
+}

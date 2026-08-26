@@ -18,7 +18,6 @@
 		position: absolute;
 		z-index: -1;
 		clip-path: polygon(0 0, 100% 0, 100% 75%, 0 100%);
-
 	}
 
 	&::before {
@@ -31,9 +30,12 @@
 		z-index: -1;
 		clip-path: polygon(0 0, 100% 0, 100% 75%, 0 100%);
 	}
+
 	@include mobile {
-		 &::before, &::after {
-			clip-path:  polygon(0 0, 100% 0, 100% 90%, 0 100%);
+		&::before,
+		&::after {
+			clip-path: polygon(0 0, 100% 0, 100% 93%, 0 100%);
+			height: 770px;
 		}
 	}
 }
@@ -51,7 +53,6 @@
 		z-index: 2;
 	}
 
-
 	&__logo {
 		display: flex;
 		align-items: center;
@@ -63,7 +64,7 @@
 		padding: 20px 0;
 
 		@include mobile {
-			width: 89px ;
+			width: 89px;
 			height: 13px;
 			flex-grow: 1;
 		}
@@ -82,6 +83,7 @@
 			}
 		}
 	}
+
 	&__burger-menu {
 		padding: 20px;
 		border: none;
@@ -108,35 +110,25 @@
 		margin: 0;
 		opacity: 0;
 		visibility: hidden;
-		transition: opacity 0.3s ease, visibility 0.3s ease;
-
+		transition:
+			opacity 0.3s ease,
+			visibility 0.3s ease;
 
 		.header__menu-list {
 			flex-direction: column;
 			padding: 40px 30px;
 		}
-
 	}
 
 	&-list {
 		display: flex;
 		gap: 36px;
 	}
-
-	&-li {
-		a {
-			text-decoration: none;
-			color: $grey;
-		}
-
-	}
-
 }
 
 .header__btns {
 	display: flex;
 	align-items: center;
-
 }
 
 .header__burger-line {
@@ -154,8 +146,12 @@
 		transform: translateY(-8px) rotate(-45deg);
 	}
 
-	&, &::before, &::after {
-		transition: background-color .1s ease, transform .3s ease;
+	&,
+	&::before,
+	&::after {
+		transition:
+			background-color 0.1s ease,
+			transform 0.3s ease;
 		display: block;
 		width: 24px;
 		height: 3px;
@@ -167,6 +163,7 @@
 		position: absolute;
 		top: -8px;
 	}
+
 	&::after {
 		content: "";
 		position: absolute;
