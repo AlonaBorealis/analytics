@@ -6,3 +6,6 @@ scss/*.css.map
 
 # IDE
 .idea/
+
+# локальные инструкции для ассистента
+CLAUDE.md
